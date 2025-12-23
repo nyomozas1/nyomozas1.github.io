@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitális Nyomozás - Professzionális Adatvisszaállítás</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1920') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #b0b0b0;
+            max-width: 700px;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            background-color: #2c5aa0;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #2c5aa0;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            border-color: #4a7bc8;
+            color: #4a7bc8;
+        }
+
+        .services {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #1a1a1a, #252525);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(44, 90, 160, 0.3);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4a7bc8;
+        }
+
+        .service-content p {
+            margin-bottom: 20px;
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #ffffff;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .contact {
+            background-color: #151515;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #ffffff;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+            font-size: 1.2rem;
+        }
+
+        .phone-section {
+            margin: 30px 0 40px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #252525);
+            border-radius: 15px;
+            border: 2px solid #2c5aa0;
+        }
+
+        .phone-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4a7bc8;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .call-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #2c5aa0, #4a7bc8);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(44, 90, 160, 0.4);
+            border: 2px solid transparent;
+        }
+
+        .call-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(74, 123, 200, 0.6);
+            background: linear-gradient(135deg, #4a7bc8, #6a9be8);
+        }
+
+        .call-button:active {
+            transform: scale(0.98);
+        }
+
+        .contact-item a {
+            color: #4a7bc8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #6a9be8;
+        }
+
+        .footer {
+            background-color: #0a0a0a;
+            padding: 30px 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #252525;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .services h2, .contact h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix-canvas"></canvas>
+    <div class="content-wrapper">
+    <section class="hero">
+        <h1>Digitális Nyomozás</h1>
+        <p>Professzionális adatvisszaállítás és digitális nyomozás. Diszkrét, megbízható szolgáltatás.</p>
+        <a href="#services" class="cta-button">Szolgáltatások</a>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Szolgáltatási Csomagok</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800" alt="E-mail nyomozás" class="service-image">
+                <div class="service-content">
+                    <h3>Alap Csomag</h3>
+                    <p>E-mail fiókban törölt üzenetek visszafejtése. Professzionális eszközökkel és módszerekkel állítjuk vissza az elveszett adatokat.</p>
+                    <div class="price">40 000 Ft</div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800" alt="Social media nyomozás" class="service-image">
+                <div class="service-content">
+                    <h3>Közép Csomag</h3>
+                    <p>Facebook és Instagram törölt üzenetek felderítése. Átfogó analízis és adatvisszaállítás közösségi média platformokon.</p>
+                    <div class="price">80 000 Ft</div>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800" alt="VIP nyomozás" class="service-image">
+                <div class="service-content">
+                    <h3>VIP Csomag</h3>
+                    <p>Teljes körű digitális nyomozás. A-tól Z-ig mindent tartalmaz: e-mail, közösségi média, egyéb platformok és átfogó elemzés.</p>
+                    <div class="price">200 000 Ft</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2>Kapcsolat</h2>
+        <div class="contact-info">
+            <div class="phone-section">
+                <div class="phone-number">06 70 263 82 26</div>
+                <a href="tel:+36702638226" class="call-button">📞 Hívjon Most</a>
+            </div>
+            <div class="contact-item">
+                <strong>E-mail:</strong> <a href="mailto:tervezesma@gmail.com">tervezesma@gmail.com</a>
+            </div>
+            <p style="margin-top: 30px; color: #888;">Diszkréció és bizalom garantált. Hívjon bizalommal!</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Digitális Nyomozás. Minden jog fenntartva.</p>
+    </footer>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0f0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 35);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
